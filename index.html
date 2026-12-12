@@ -1,0 +1,764 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Recall - An interactive flashcard and quiz application for smarter learning.">
+
+    <title>Recall | Remember. Revise. Repeat.</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="flashcards.js" defer></script>
+    <script src="script.js" defer></script>
+    <script type="module" src="auth.js"></script>
+</head>
+
+<body>
+
+<!-- AUTHENTICATION SCREEN -->
+
+<section id="auth-screen" class="auth-screen">
+
+    <div class="auth-card">
+
+        <div class="auth-brand">
+
+            <img
+                src="assets/icons/logo.svg"
+                alt="Recall"
+                id="auth-logo"
+            >
+
+            <h1>Recall</h1>
+
+            <p>Remember. Revise. Repeat.</p>
+
+        </div>
+
+        <h2 id="auth-title">Welcome back!</h2>
+
+        <p id="auth-subtitle">
+            Continue your learning journey.
+        </p>
+
+        <form id="auth-form">
+
+            <label for="auth-email">
+                Email Address
+            </label>
+
+            <input
+                type="email"
+                id="auth-email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+            >
+
+            <div id="auth-password-group">
+
+                <label for="auth-password">
+                    Password
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="auth-password"
+                        placeholder="Enter your password"
+                        minlength="6"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="toggle-password"
+                    >
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                id="forgot-password"
+                class="auth-text-button"
+            >
+                Forgot password?
+            </button>
+
+            <p id="auth-error" role="alert" hidden></p>
+
+            <p id="auth-success" role="status" hidden></p>
+
+            <button
+                type="submit"
+                id="auth-submit"
+                class="primary-button"
+            >
+                Sign In
+            </button>
+
+        </form>
+
+        <div class="auth-switch">
+
+            <span id="auth-switch-text">
+                New to Recall?
+            </span>
+
+            <button
+                type="button"
+                id="auth-switch-button"
+                class="auth-text-button"
+            >
+                Create an account
+            </button>
+
+        </div>
+
+        <button
+            type="button"
+            id="auth-theme-toggle"
+            class="auth-text-button"
+        >
+            Switch Theme
+        </button>
+
+    </div>
+
+</section>
+
+
+    <!-- Animated Background -->
+    <div class="aurora-background" aria-hidden="true"></div>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <button id="menu-toggle"
+                type="button"
+                aria-label="Open navigation"
+                aria-controls="sidebar"
+                aria-expanded="false">
+            &#9776;
+        </button>
+
+        <span class="mobile-brand">Recall</span>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <img src="assets/icons/logo.svg"
+                 alt=""
+                <img src="assets/icons/logo.svg"
+     alt=""
+     class="brand-logo"
+     id="brand-logo"
+     width="80"
+     height="68">
+            <h1>Recall</h1>
+            <p>Remember. Revise. Repeat.</p>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <button class="nav-link active"
+                    data-page="dashboard"
+                    aria-current="page">
+                Dashboard
+            </button>
+
+            <button class="nav-link" data-page="study">
+                Study Mode
+            </button>
+
+            <button class="nav-link" data-page="flashcards">
+                My Flashcards
+            </button>
+
+            <button class="nav-link" data-page="quiz">
+                Quiz Mode
+            </button>
+
+            <button class="nav-link" data-page="progress">
+                My Progress
+            </button>
+
+            <button class="nav-link" data-page="about">
+                About
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+<div class="account-panel" id="account-panel" hidden>
+
+    <span class="account-label">
+        Signed in as
+    </span>
+
+    <p id="account-email"></p>
+
+    <button
+        type="button"
+        id="logout-button"
+        class="logout-button"
+    >
+        Sign Out
+    </button>
+
+</div>
+
+            <button id="theme-toggle" type="button">
+                Change Theme
+            </button>
+        </div>
+
+    </aside>
+
+    <div id="sidebar-overlay" class="sidebar-overlay" hidden></div>
+
+    <!-- Main Application -->
+    <main class="main-content" id="main-content">
+
+        <!-- MODULE 1: DASHBOARD -->
+        <section id="dashboard" class="page active">
+
+            <div class="welcome-banner">
+
+                <div class="welcome-content">
+                    <span class="eyebrow">YOUR LEARNING SPACE</span>
+
+                    <h2>Welcome, learner!</h2>
+
+                    <p>Small steps. Stronger memories.</p>
+
+                    <button class="primary-button"
+                            data-go-to="study">
+                        Start Studying
+                    </button>
+                </div>
+
+                <div class="welcome-illustration"
+                     id="welcome-illustration"
+                     aria-hidden="true">
+                </div>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <p>Total Flashcards</p>
+                    <h3 id="total-flashcards">0</h3>
+                </article>
+
+                <article class="stat-card">
+                    <p>Subjects</p>
+                    <h3 id="total-subjects">0</h3>
+                </article>
+
+                <article class="stat-card">
+                    <p>Cards Studied</p>
+                    <h3 id="cards-studied">0</h3>
+                </article>
+
+                <article class="stat-card">
+                    <p>Quiz Accuracy</p>
+                    <h3 id="quiz-accuracy">—</h3>
+                </article>
+
+            </div>
+
+            <div class="section-heading">
+                <h2>Explore Subjects</h2>
+                <p>Choose a subject and start learning.</p>
+            </div>
+
+            <div id="subject-grid" class="subject-grid"></div>
+
+        </section>
+
+
+        <!-- MODULE 2: STUDY MODE -->
+        <section id="study" class="page" hidden>
+
+            <div class="page-heading">
+                <h2>Study Mode</h2>
+                <p>Strengthen your memory through active recall.</p>
+            </div>
+
+            <div class="glass-panel">
+
+                <div class="study-toolbar">
+
+                    <label for="study-subject">Choose Subject</label>
+
+                    <select id="study-subject">
+                        <option value="all">All Subjects</option>
+                    </select>
+
+                    <button id="shuffle-button" type="button">
+                        Shuffle
+                    </button>
+
+                </div>
+
+                <div class="study-progress">
+
+                    <span id="card-counter">0 / 0</span>
+
+                    <progress id="study-progress-bar"
+                              value="0"
+                              max="1"
+                              aria-label="Study progress">
+                    </progress>
+
+                </div>
+
+                <button id="flashcard"
+                        class="flashcard"
+                        type="button"
+                        aria-label="Reveal flashcard answer">
+
+                    <span class="flashcard-inner">
+
+                        <span class="flashcard-front">
+                            <span class="card-label">QUESTION</span>
+
+                            <span id="flashcard-question">
+                                Select a subject to begin.
+                            </span>
+                        </span>
+
+                        <span class="flashcard-back"
+                              aria-hidden="true">
+                            <span class="card-label">ANSWER</span>
+
+                            <span id="flashcard-answer">
+                                Your answer appears here.
+                            </span>
+                        </span>
+
+                    </span>
+
+                </button>
+
+                <div class="study-controls">
+
+                    <button id="previous-card" type="button">
+                        Previous
+                    </button>
+
+                    <button id="show-answer"
+                            class="primary-button"
+                            type="button">
+                        Show Answer
+                    </button>
+
+                    <button id="next-card" type="button">
+                        Next
+                    </button>
+
+                </div>
+
+                <div class="card-actions">
+
+                    <button id="bookmark-card"
+                            type="button"
+                            aria-pressed="false">
+                        Bookmark
+                    </button>
+
+                    <button id="mark-difficult"
+                            type="button"
+                            aria-pressed="false">
+                        Mark Difficult
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MODULE 3: MY FLASHCARDS -->
+        <section id="flashcards" class="page" hidden>
+
+            <div class="page-heading">
+                <h2>My Flashcards</h2>
+                <p>Build and organize your personal knowledge library.</p>
+            </div>
+
+            <div class="glass-panel">
+
+                <div class="management-toolbar">
+
+                    <button id="add-flashcard"
+                            class="primary-button"
+                            type="button">
+                        + Add Flashcard
+                    </button>
+
+                    <button id="manage-subjects" type="button">
+                        Manage Subjects
+                    </button>
+
+                </div>
+
+                <div class="filter-toolbar">
+
+                    <label for="search-flashcards">
+                        Search Flashcards
+                    </label>
+
+                    <input type="search"
+                           id="search-flashcards"
+                           placeholder="Search questions or answers...">
+
+                    <label for="filter-subject">Subject</label>
+
+                    <select id="filter-subject">
+                        <option value="all">All Subjects</option>
+                    </select>
+
+                    <label for="filter-status">Filter</label>
+
+                    <select id="filter-status">
+                        <option value="all">All Flashcards</option>
+                        <option value="bookmarked">Bookmarked</option>
+                        <option value="difficult">Difficult</option>
+                    </select>
+
+                </div>
+
+                <div id="flashcard-list" class="flashcard-list"></div>
+
+                <div class="backup-controls">
+
+                    <button id="export-data" type="button">
+                        Export Backup
+                    </button>
+
+                    <button id="import-data" type="button">
+                        Import Backup
+                    </button>
+
+                    <input type="file"
+                           id="import-file"
+                           accept=".json,application/json"
+                           hidden>
+
+                    <button id="restore-defaults" type="button">
+                        Restore Default Flashcards
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MODULE 4: QUIZ MODE -->
+        <section id="quiz" class="page" hidden>
+
+            <div class="page-heading">
+                <h2>Quiz Mode</h2>
+                <p>Challenge yourself and discover what you remember.</p>
+            </div>
+
+            <div id="quiz-setup" class="glass-panel quiz-setup">
+
+                <h3>Customize Your Quiz</h3>
+
+                <form id="quiz-form">
+
+                    <label for="quiz-subject">Subject</label>
+
+                    <select id="quiz-subject">
+                        <option value="all">All Subjects</option>
+                    </select>
+
+                    <label for="quiz-type">Quiz Type</label>
+
+                    <select id="quiz-type">
+                        <option value="mcq">Multiple Choice</option>
+                        <option value="typed">Typed Answer</option>
+                        <option value="self">Self Assessment</option>
+                    </select>
+
+                    <label for="quiz-length">Number of Questions</label>
+
+                    <select id="quiz-length">
+                        <option value="5">5 Questions</option>
+                        <option value="10">10 Questions</option>
+                        <option value="20">20 Questions</option>
+                        <option value="all">All Available Questions</option>
+                    </select>
+
+                    <button type="submit" class="primary-button">
+                        Start Quiz
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div id="quiz-session" class="glass-panel" hidden>
+
+                <div id="quiz-counter"></div>
+
+                <progress id="quiz-progress-bar"
+                          value="0"
+                          max="1"
+                          aria-label="Quiz progress">
+                </progress>
+
+                <h3 id="quiz-question"></h3>
+
+                <div id="quiz-answer-area"></div>
+
+                <div id="quiz-feedback"
+                     aria-live="polite">
+                </div>
+
+                <button id="next-question" type="button" hidden>
+                    Next Question
+                </button>
+
+                <button id="quit-quiz" type="button">
+                    Quit Quiz
+                </button>
+
+            </div>
+
+            <div id="quiz-results" class="glass-panel" hidden>
+
+                <h3>Quiz Completed!</h3>
+
+                <div id="quiz-score"></div>
+
+                <div id="quiz-summary"></div>
+
+                <div id="incorrect-answers"></div>
+
+                <button id="retry-quiz"
+                        class="primary-button"
+                        type="button">
+                    Take Another Quiz
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- MODULE 5: MY PROGRESS -->
+        <section id="progress" class="page" hidden>
+
+            <div class="page-heading">
+                <h2>My Progress</h2>
+                <p>Celebrate every step of your learning journey.</p>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <p>Cards Studied</p>
+                    <h3 id="progress-studied">0</h3>
+                </article>
+
+                <article class="stat-card">
+                    <p>Quizzes Completed</p>
+                    <h3 id="progress-quizzes">0</h3>
+                </article>
+
+                <article class="stat-card">
+                    <p>Average Accuracy</p>
+                    <h3 id="progress-accuracy">—</h3>
+                </article>
+
+                <article class="stat-card">
+                    <p>Current Streak</p>
+                    <h3 id="current-streak">0 Days</h3>
+                </article>
+
+                <article class="stat-card">
+                    <p>Longest Streak</p>
+                    <h3 id="longest-streak">0 Days</h3>
+                </article>
+
+            </div>
+
+            <article class="glass-panel">
+
+                <h3>Learning Activity</h3>
+
+                <div class="chart-filters">
+
+                    <button data-period="daily" type="button">
+                        Daily
+                    </button>
+
+                    <button data-period="weekly" type="button">
+                        Weekly
+                    </button>
+
+                    <button data-period="monthly" type="button">
+                        Monthly
+                    </button>
+
+                </div>
+
+                <div id="activity-chart"></div>
+
+            </article>
+
+            <article class="glass-panel">
+                <h3>Subject-wise Accuracy</h3>
+                <div id="subject-accuracy"></div>
+            </article>
+
+            <article class="glass-panel">
+                <h3>Achievements</h3>
+                <div id="achievements-grid"></div>
+            </article>
+
+            <article class="glass-panel">
+                <h3>Recent Quiz History</h3>
+                <div id="quiz-history"></div>
+            </article>
+
+            <article class="glass-panel">
+                <h3>Difficult Flashcards</h3>
+                <div id="difficult-flashcards"></div>
+            </article>
+
+            <button id="reset-progress"
+                    class="danger-button"
+                    type="button">
+                Reset Learning Progress
+            </button>
+
+        </section>
+
+
+        <!-- MODULE 6: ABOUT -->
+        <section id="about" class="page" hidden>
+
+            <div class="page-heading">
+                <h2>About Recall</h2>
+                <p>Remember. Revise. Repeat.</p>
+            </div>
+
+            <article class="glass-panel">
+
+                <h3>Learn Smarter, Remember Longer</h3>
+
+                <p>
+                    Recall is an interactive flashcard and quiz
+                    application designed to help students learn,
+                    revise and strengthen their knowledge through
+                    active recall.
+                </p>
+
+                <h3>Our Purpose</h3>
+
+                <p>
+                    To make learning organized, engaging,
+                    accessible and enjoyable.
+                </p>
+
+                <h3>Technologies Used</h3>
+
+                <ul>
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>JavaScript</li>
+                    <li>JSON</li>
+                    <li>Browser localStorage</li>
+                    <li>Git and GitHub Pages</li>
+                </ul>
+
+                <h3>Data and Privacy</h3>
+
+                <p>
+                    Your flashcards, preferences and learning
+                    progress are stored locally in your browser.
+                    Export regular backups to protect your data.
+                </p>
+
+            </article>
+
+            <article class="glass-panel developer-card">
+
+    <h3>Meet the Developer</h3>
+
+    <h4>S Smruthi</h4>
+
+    <p>Developer | AI &amp; Data Science Student</p>
+
+</article>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            <p>Recall — Remember. Revise. Repeat.</p>
+
+            <p>Developed by S Smruthi</p>
+
+        </footer>
+
+    </main>
+
+    <!-- Reusable Dialog -->
+    <dialog id="app-dialog" aria-labelledby="dialog-title">
+
+        <div class="dialog-header">
+
+            <h2 id="dialog-title"></h2>
+
+            <button id="close-dialog"
+                    type="button"
+                    aria-label="Close dialog">
+                &times;
+            </button>
+
+        </div>
+
+        <div id="dialog-content"></div>
+
+    </dialog>
+
+    <!-- Notification Area -->
+    <div id="toast-container"
+         role="status"
+         aria-live="polite">
+    </div>
+
+</body>
+</html>

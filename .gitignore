@@ -1,0 +1,22 @@
+
+# Environment variables and private credentials
+.env
+.env.*
+!.env.example
+*serviceAccount*.json
+*service-account*.json
+*.pem
+*.key
+
+# Dependencies
+node_modules/
+
+# Editor settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Personal learning backups
+Recall_Backup_*.json
