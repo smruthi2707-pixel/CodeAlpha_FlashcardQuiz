@@ -7,6 +7,12 @@ Recall is an interactive flashcard and quiz application designed to help student
 
 Developed as part of the CodeAlpha App Development Internship.
 
+
+## Live Demo
+
+[Launch Recall — Flashcard Quiz App](https://smruthi2707-pixel.github.io/CodeAlpha_FlashcardQuiz/)
+
+
 ## Features
 
 - 200 preloaded flashcards across 8 subjects
